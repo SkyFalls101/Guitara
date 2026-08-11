@@ -224,7 +224,7 @@ export default function App() {
             
             <div className="flex flex-col items-center justify-center gap-6 mb-12 z-10 relative cursor-default">
               <div className="w-24 h-24 rounded-2xl bg-gradient-to-tr from-[#19547b] to-[#ffd89b] text-slate-950 flex items-center justify-center font-black shadow-2xl shadow-[#19547b]/40">
-                <Guitar className="w-12 h-12 text-slate-950" />
+                <Guitar className="w-16 h-16 text-slate-950" />
               </div>
               <div className="flex flex-col items-center text-center">
                 <h1 className="text-5xl md:text-6xl font-black tracking-tight text-white leading-none mb-3">
@@ -293,7 +293,7 @@ export default function App() {
           {/* Logo & Branding */}
           <div className="flex items-center gap-3 cursor-pointer" onClick={() => setActiveTab('modules')}>
             <div className="w-10 h-10 rounded-lg bg-gradient-to-tr from-[#19547b] to-[#ffd89b] text-slate-950 flex items-center justify-center font-black shadow-lg shadow-[#19547b]/30">
-              <Guitar className="w-6 h-6 text-slate-950" />
+              <Guitar className="w-7 h-7 text-slate-950" />
             </div>
             <div>
               <h1 className="text-lg font-black tracking-tight text-white leading-none">
@@ -309,22 +309,28 @@ export default function App() {
 
           {/* Quick Header Stats */}
           <div className="hidden md:flex items-center gap-6">
-            <div className="flex items-center gap-1 text-xs font-semibold text-slate-300">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
               <Flame className="w-4 h-4 text-[#ffd89b] fill-[#ffd89b]/20 -translate-y-[2px]" />
-              <span className="text-slate-400 uppercase text-[10px] tracking-wider">Streak:</span>
-              <strong className="text-[#ffd89b] font-mono font-bold">{userProgress.streakDays} Days</strong>
+              <div className="flex items-baseline gap-1">
+                <span className="text-slate-400 uppercase text-[10px] tracking-wider">Streak:</span>
+                <strong className="text-[#ffd89b] font-mono font-bold">{userProgress.streakDays} {userProgress.streakDays === 1 ? 'Day' : 'Days'}</strong>
+              </div>
             </div>
 
-            <div className="flex items-center gap-1 text-xs font-semibold text-slate-300">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
               <Check className="w-4 h-4 text-emerald-400 -translate-y-[1px]" />
-              <span className="text-slate-400 uppercase text-[10px] tracking-wider">Readiness:</span>
-              <strong className="text-emerald-400 font-mono font-bold">{userProgress.readinessScore}%</strong>
+              <div className="flex items-baseline gap-1">
+                <span className="text-slate-400 uppercase text-[10px] tracking-wider">Readiness:</span>
+                <strong className="text-emerald-400 font-mono font-bold">{userProgress.readinessScore}%</strong>
+              </div>
             </div>
 
-            <div className="flex items-center gap-1 text-xs font-semibold text-slate-300">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
               <Timer className="w-4 h-4 text-[#ffd89b] -translate-y-[2px]" />
-              <span className="text-slate-400 uppercase text-[10px] tracking-wider">Logged:</span>
-              <strong className="text-[#ffd89b] font-mono font-bold">{userProgress.totalMinutesPracticed} m</strong>
+              <div className="flex items-baseline gap-1">
+                <span className="text-slate-400 uppercase text-[10px] tracking-wider">Logged:</span>
+                <strong className="text-[#ffd89b] font-mono font-bold">{userProgress.totalMinutesPracticed} m</strong>
+              </div>
             </div>
           </div>
         </div>
@@ -333,18 +339,24 @@ export default function App() {
         <div className="md:hidden flex items-center justify-between px-4 py-2 bg-slate-900/80 border-t border-slate-800">
           <div className="flex items-center gap-1 text-[10px] font-semibold text-slate-300">
             <Flame className="w-3 h-3 text-[#ffd89b] fill-[#ffd89b]/20 -translate-y-[1px]" />
-            <span className="text-slate-400 uppercase tracking-wider">Streak:</span>
-            <strong className="text-[#ffd89b] font-mono font-bold">{userProgress.streakDays}d</strong>
+            <div className="flex items-baseline gap-1">
+              <span className="text-slate-400 uppercase tracking-wider">Streak:</span>
+              <strong className="text-[#ffd89b] font-mono font-bold">{userProgress.streakDays} {userProgress.streakDays === 1 ? 'Day' : 'Days'}</strong>
+            </div>
           </div>
           <div className="flex items-center gap-1 text-[10px] font-semibold text-slate-300">
             <Check className="w-3 h-3 text-emerald-400 -translate-y-[0.5px]" />
-            <span className="text-slate-400 uppercase tracking-wider">Ready:</span>
-            <strong className="text-emerald-400 font-mono font-bold">{userProgress.readinessScore}%</strong>
+            <div className="flex items-baseline gap-1">
+              <span className="text-slate-400 uppercase tracking-wider">Ready:</span>
+              <strong className="text-emerald-400 font-mono font-bold">{userProgress.readinessScore}%</strong>
+            </div>
           </div>
           <div className="flex items-center gap-1 text-[10px] font-semibold text-slate-300">
             <Timer className="w-3 h-3 text-[#ffd89b] -translate-y-[1px]" />
-            <span className="text-slate-400 uppercase tracking-wider">Logged:</span>
-            <strong className="text-[#ffd89b] font-mono font-bold">{userProgress.totalMinutesPracticed}m</strong>
+            <div className="flex items-baseline gap-1">
+              <span className="text-slate-400 uppercase tracking-wider">Logged:</span>
+              <strong className="text-[#ffd89b] font-mono font-bold">{userProgress.totalMinutesPracticed} m</strong>
+            </div>
           </div>
         </div>
       </header>

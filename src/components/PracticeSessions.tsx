@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { SPIDER_EXERCISES } from '../data/spiderExercises';
 import { SpiderExercise } from '../types';
 import { VirtualFretboard } from './VirtualFretboard';
-import { playGuitarNote, playMetronomeClick } from '../utils/audioSynth';
+import { playGuitarNote, playMetronomeClick, initAudio } from '../utils/audioSynth';
 import { Play, Pause, CheckCircle2, RotateCcw, ShieldCheck, Flame, Clock, Award, Sparkles, Volume2, ArrowLeftRight } from 'lucide-react';
 
 interface PracticeSessionsProps {
@@ -32,12 +32,25 @@ export const PracticeSessions: React.FC<PracticeSessionsProps> = ({
   // Spider Exercise Player State
   const [spiderBpm, setSpiderBpm] = useState<number>(selectedSpider.defaultBpm);
   const [isSpiderRunning, setIsSpiderRunning] = useState<boolean>(false);
+  const [spiderCountdown, setSpiderCountdown] = useState<number | null>(null);
   const [spiderStepIdx, setSpiderStepIdx] = useState<number>(0);
   
   // Timer State for Modules
   const [moduleTimerSec, setModuleTimerSec] = useState<number>(300); // 5 minutes default
   const [isModuleTimerActive, setIsModuleTimerActive] = useState<boolean>(false);
   const [completedModules, setCompletedModules] = useState<string[]>([]);
+
+  
+  useEffect(() => {
+    if (spiderCountdown === null) return;
+    if (spiderCountdown > 0) {
+      const timer = setTimeout(() => setSpiderCountdown(spiderCountdown - 1), 1000);
+      return () => clearTimeout(timer);
+    } else {
+      setIsSpiderRunning(true);
+      setSpiderCountdown(null);
+    }
+  }, [spiderCountdown]);
 
   // Spider exercise automated step loop
   useEffect(() => {
@@ -204,6 +217,7 @@ export const PracticeSessions: React.FC<PracticeSessionsProps> = ({
                       setSelectedSpider(ex);
                       setSpiderBpm(ex.defaultBpm);
                       setIsSpiderRunning(false);
+                      setSpiderCountdown(null);
                       setSpiderStepIdx(0);
                     }}
                     className={`px-2 py-2 sm:px-3.5 sm:py-2 rounded-xl text-[10px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 ${
@@ -247,6 +261,15 @@ export const PracticeSessions: React.FC<PracticeSessionsProps> = ({
                     : [currentSpiderStep?.finger || 1]
                 }
                 startFret={1}
+                overlayContent={
+                  spiderCountdown !== null ? (
+                    <div className="absolute inset-0 z-50 flex items-center justify-center bg-slate-900/80 backdrop-blur-sm rounded-2xl">
+                      <span className="text-8xl font-black text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] animate-pulse">
+                        {spiderCountdown > 0 ? spiderCountdown : "GO!"}
+                      </span>
+                    </div>
+                  ) : undefined
+                }
                 numFrets={7}
                 topContent={
                   <div className="space-y-4 mb-4 w-full min-w-0">
@@ -268,7 +291,15 @@ export const PracticeSessions: React.FC<PracticeSessionsProps> = ({
                       </div>
 
                       <button
-                        onClick={() => setIsSpiderRunning(!isSpiderRunning)}
+                        onClick={() => {
+                          if (isSpiderRunning) {
+                            setIsSpiderRunning(false);
+                            setSpiderCountdown(null);
+                          } else {
+                            initAudio();
+                            setSpiderCountdown(3);
+                          }
+                        }}
                         className={`px-3 py-2 w-full rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition-all ${
                           isSpiderRunning
                             ? 'bg-rose-500 hover:bg-rose-600 text-white'

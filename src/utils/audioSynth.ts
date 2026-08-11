@@ -29,6 +29,10 @@ const BASE_STRING_FREQS: Record<number, number> = {
   1: 329.63,
 };
 
+export function initAudio() {
+  getAudioContext();
+}
+
 export function calculateNoteFrequency(stringNum: number, fret: number): number {
   const baseFreq = BASE_STRING_FREQS[stringNum] || 110;
   return baseFreq * Math.pow(2, fret / 12);

@@ -84,7 +84,8 @@ export const VirtualFretboard: React.FC<VirtualFretboardProps> = ({
   );
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-5 shadow-xl text-white select-none w-full">
+    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-5 shadow-xl text-white select-none w-full relative">
+      {overlayContent}
       <div className="w-full flex flex-col">
         <div className="flex flex-col flex-1 w-full min-w-0">
           {topContent}
@@ -113,6 +114,7 @@ export const VirtualFretboard: React.FC<VirtualFretboardProps> = ({
           </div>
 
           {/* Main Fretboard Graphic */}
+          
           <div className="relative pb-2 scrollbar-theme w-full min-w-0 max-w-full overflow-x-auto">
             {/* Nut & Capo indicator */}
             <div className="min-w-[620px] relative">

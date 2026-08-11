@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { GUITAR_CHORDS } from '../data/chordsData';
 import { GuitarChord, FingerPosition } from '../types';
 import { VirtualFretboard } from './VirtualFretboard';
-import { playChordStrum, playMetronomeClick } from '../utils/audioSynth';
+import { playChordStrum, playMetronomeClick, initAudio } from '../utils/audioSynth';
 import { Play, Pause, RefreshCw, Zap, Gauge, Sparkles, Volume2, ArrowLeftRight, CheckCircle2 } from 'lucide-react';
 
 interface AnimatedChordSwitchProps {
@@ -22,6 +22,7 @@ export const AnimatedChordSwitch: React.FC<AnimatedChordSwitchProps> = ({
   const [chordB, setChordB] = useState<GuitarChord>(initialChordB || GUITAR_CHORDS[3]); // D
   const [bpm, setBpm] = useState<number>(60);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [switchCountdown, setSwitchCountdown] = useState<number | null>(null);
   const [activeChordIndex, setActiveChordIndex] = useState<number>(0); // 0 = Chord A, 1 = Chord B
   const [transitionStage, setTransitionStage] = useState<'planted' | 'lifting' | 'gliding' | 'landing'>('planted');
   const [beat, setBeat] = useState<number>(1);
@@ -77,6 +78,18 @@ export const AnimatedChordSwitch: React.FC<AnimatedChordSwitchProps> = ({
   useEffect(() => {
     chordBRef.current = chordB;
   }, [chordB]);
+
+  
+  useEffect(() => {
+    if (switchCountdown === null) return;
+    if (switchCountdown > 0) {
+      const timer = setTimeout(() => setSwitchCountdown(switchCountdown - 1), 1000);
+      return () => clearTimeout(timer);
+    } else {
+      setIsPlaying(true);
+      setSwitchCountdown(null);
+    }
+  }, [switchCountdown]);
 
   // Metronome and animation interval timer
   useEffect(() => {
@@ -137,7 +150,13 @@ export const AnimatedChordSwitch: React.FC<AnimatedChordSwitchProps> = ({
   }, [isPlaying, bpm]);
 
   const handleTogglePlay = () => {
-    setIsPlaying((prev) => !prev);
+    if (isPlaying) {
+      setIsPlaying(false);
+      setSwitchCountdown(null);
+    } else {
+      initAudio();
+      setSwitchCountdown(3);
+    }
   };
 
   return (
@@ -315,6 +334,15 @@ export const AnimatedChordSwitch: React.FC<AnimatedChordSwitchProps> = ({
               positionsOverride={getCurrentDisplayPositions()}
               anchorFingers={anchorFingers}
               numFrets={6}
+              overlayContent={
+                switchCountdown !== null ? (
+                  <div className="absolute inset-0 z-50 flex items-center justify-center bg-slate-900/80 backdrop-blur-sm rounded-2xl">
+                    <span className="text-8xl font-black text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] animate-pulse">
+                      {switchCountdown > 0 ? switchCountdown : "GO!"}
+                    </span>
+                  </div>
+                ) : undefined
+              }
               topContent={
                 isPlaying ? (
                   <div className="mb-3 p-3 rounded-xl bg-slate-900 border border-slate-800 flex flex-col items-center justify-center gap-3 w-full">
