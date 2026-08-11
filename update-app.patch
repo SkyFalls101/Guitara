@@ -1,0 +1,107 @@
+--- src/App.tsx
++++ src/App.tsx
+@@ -1,6 +1,7 @@
+ import React, { useState, useEffect } from 'react';
+ import { UserProgress, GuitarChord } from './types';
+ import { ChordChartPanel } from './components/ChordChartPanel';
+ import { VirtualFretboard } from './components/VirtualFretboard';
+ import { AnimatedChordSwitch } from './components/AnimatedChordSwitch';
+ import { PracticeSessions } from './components/PracticeSessions';
+ import { ProgressTracker } from './components/ProgressTracker';
+@@ -8,6 +9,7 @@
+ import { GUITAR_CHORDS } from './data/chordsData';
+ import { Guitar, Flame, Award, BookOpen, ArrowLeftRight, TrendingUp, Sparkles, HelpCircle } from 'lucide-react';
++import { motion } from 'motion/react';
+ 
+ export default function App() {
+   const [activeTab, setActiveTab] = useState<'modules' | 'chords' | 'switch' | 'progress'>('modules');
+@@ -14,4 +16,5 @@
+   const [activeModuleTab, setActiveModuleTab] = useState<'warmup' | 'module1' | 'module2' | 'module3'>('warmup');
++  const [hoveredTab, setHoveredTab] = useState<string | null>(null);
+   
+   // Selected chord pair for animated switching
+   const [switchChordA, setSwitchChordA] = useState<GuitarChord>(GUITAR_CHORDS[1]); // G
+@@ -155,27 +158,10 @@
+           </div>
+         </div>
+-
+-        {/* Navigation Bar Tabs */}
+-        <div className="border-t border-white/10 bg-slate-950/60">
+-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-1.5 overflow-x-auto py-2 scrollbar-none">
+-            <button
+-              onClick={() => setActiveTab('modules')}
+-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
+-                activeTab === 'modules'
+-                  ? 'btn-theme-primary'
+-                  : 'text-slate-300 hover:text-[#ffd89b] hover:bg-white/5 border border-transparent'
+-              }`}
+-            >
+-              <Flame className="w-4 h-4" />
+-              <span>Modules</span>
+-            </button>
+-            <button
+-              onClick={() => setActiveTab('chords')}
+-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
+-                activeTab === 'chords'
+-                  ? 'btn-theme-primary'
+-                  : 'text-slate-300 hover:text-[#ffd89b] hover:bg-white/5 border border-transparent'
+-              }`}
+-            >
+-              <BookOpen className="w-4 h-4" />
+-              <span>Chord Charts</span>
+-            </button>
+-            <button
+-              onClick={() => setActiveTab('switch')}
+-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
+-                activeTab === 'switch'
+-                  ? 'btn-theme-primary'
+-                  : 'text-slate-300 hover:text-[#ffd89b] hover:bg-white/5 border border-transparent'
+-              }`}
+-            >
+-              <ArrowLeftRight className="w-4 h-4" />
+-              <span>Chord Switcher</span>
+-            </button>
+-            <button
+-              onClick={() => setActiveTab('progress')}
+-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
+-                activeTab === 'progress'
+-                  ? 'btn-theme-primary'
+-                  : 'text-slate-300 hover:text-[#ffd89b] hover:bg-white/5 border border-transparent'
+-              }`}
+-            >
+-              <TrendingUp className="w-4 h-4" />
+-              <span>Progress Bar</span>
+-            </button>
+-          </div>
+-        </div>
+       </header>
+ 
+       {/* Main Content View Container */}
+-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-28">
+-        {activeTab === 'modules' && (
+-          <PracticeSessions
+-            onLogPracticeMinutes={handleLogPractice}
+-            onNavigateToTab={(tab) => setActiveTab(tab)}
+-            activeTab={activeModuleTab}
+-            onTabChange={setActiveModuleTab}
+-          />
+-        )}
+-        {activeTab === 'chords' && (
+-          <ChordChartPanel 
+-            onSelectChordForSwitch={handleSelectChordForSwitching} 
+-            masteredChords={userProgress.masteredChords}
+-            onToggleChordMastery={handleToggleChordMastery}
+-          />
+-        )}
+-        {activeTab === 'switch' && (
+-          <AnimatedChordSwitch 
+-            initialChordA={switchChordA} 
+-            initialChordB={switchChordB}
+-            transitionSpeeds={userProgress.transitionSpeeds}
+-            onToggleTransitionSpeedMastery={handleToggleTransitionSpeedMastery}
+-          />
+-        )}
+-        {activeTab === 'progress' && (
+-          <ProgressTracker progress={userProgress} onSelectSongToLearn={handleAskTutorAboutSong} />
+-        )}
+-      </main>

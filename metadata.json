@@ -1,0 +1,6 @@
+{
+  "name": "Guitara",
+  "description": "Interactive guitar learning app featuring interactive chord charts, virtual fretboards, animated chord switching, spider technique warmups, progress curve tracking, and an AI guitar coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
